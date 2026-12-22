@@ -1,0 +1,13 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+name = "smartbin-iot-api"
+main = "cloudflare/worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+APP_NAME = "SmartBin IoT Waste Management"
+SUPABASE_URL = "https://dokmayffuxynebgvxkrv.supabase.co"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "smartbin-db"
+database_id = "da94ec6c-1e95-4a01-80aa-199fdb8a02db"

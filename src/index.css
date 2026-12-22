@@ -1,0 +1,162 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f5f6fa;
+    color: #181b2a;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.smartbin-card {
+  background: #ffffff;
+  border: 1px solid #eceef5;
+  border-radius: 22px;
+  box-shadow: 0 8px 26px rgba(24, 27, 42, 0.035);
+}
+
+.smartbin-gradient {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6c47ff 0%, #a538cf 55%, #cc3aa6 100%);
+}
+
+.smartbin-gradient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.smartbin-gradient:hover::after {
+  transform: translateX(120%);
+}
+
+.smartbin-gradient-hover:hover {
+  background: linear-gradient(135deg, #5d38f5 0%, #972dc1 55%, #bd2f98 100%);
+}
+
+/* Tactile micro-animations on every interactive button */
+button,
+a[download],
+a[target="_blank"] {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+button:not(:disabled):hover,
+a[download]:hover,
+a[target="_blank"]:hover {
+  transform: translateY(-1.5px);
+}
+
+button:not(:disabled):active,
+a[download]:active,
+a[target="_blank"]:active {
+  transform: scale(0.95) translateY(0);
+}
+
+button svg,
+a[download] svg,
+a[target="_blank"] svg {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:not(:disabled):hover svg {
+  transform: scale(1.1);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPop 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d7dbe8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8bed3;
+}
+
+/* Google Maps-style Leaflet overrides */
+.leaflet-container {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #f4f6f9;
+}
+
+.gmap-pastel-tiles .leaflet-tile-pane {
+  filter: saturate(1.28) contrast(0.96) brightness(1.03) hue-rotate(-4deg);
+}
+
+.gmap-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.gmap-tooltip.leaflet-tooltip {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid #e2e5f0;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.16);
+  padding: 8px 11px;
+  color: #181b2a;
+}
+
+.gmap-tooltip.leaflet-tooltip-top::before {
+  border-top-color: #ffffff;
+}

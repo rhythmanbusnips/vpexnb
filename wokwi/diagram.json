@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "author": "SmartBin IoT System",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 40,
+      "left": -20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -155,
+      "left": -35,
+      "attrs": { "distance": "14" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -135,
+      "left": 210,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnBin",
+      "top": 35,
+      "left": 215,
+      "attrs": { "color": "blue", "label": "NEXT BIN" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 125,
+      "left": 200,
+      "attrs": { "color": "green", "label": "NORMAL" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledYellow",
+      "top": 125,
+      "left": 250,
+      "attrs": { "color": "yellow", "label": "ALMOST FULL" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 125,
+      "left": 300,
+      "attrs": { "color": "red", "label": "OVERFLOW" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 205,
+      "left": 195,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 205,
+      "left": 245,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 205,
+      "left": 295,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer1",
+      "top": 25,
+      "left": 295,
+      "attrs": { "volume": "0.5" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic1:VCC", "esp:VIN", "red", [ "v20", "h-60", "v180" ] ],
+    [ "ultrasonic1:GND", "esp:GND.1", "black", [ "v30", "h-40", "v150" ] ],
+    [ "ultrasonic1:TRIG", "esp:D5", "blue", [ "v40", "h90", "v100" ] ],
+    [ "ultrasonic1:ECHO", "esp:D18", "cyan", [ "v50", "h100", "v80" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v20", "h-180" ] ],
+    [ "oled1:GND", "esp:GND.2", "black", [ "v30", "h-140" ] ],
+    [ "oled1:SDA", "esp:D21", "green", [ "v40", "h-90", "v100" ] ],
+    [ "oled1:SCL", "esp:D22", "orange", [ "v50", "h-80", "v80" ] ],
+    [ "btnBin:1.l", "esp:D26", "blue", [ "h-25", "v80" ] ],
+    [ "btnBin:2.l", "esp:GND.2", "black", [ "h-15", "v40" ] ],
+    [ "ledGreen:A", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:D12", "green", [ "v30", "h-240", "v-80" ] ],
+    [ "ledGreen:C", "esp:GND.1", "black", [ "v10", "h-180" ] ],
+    [ "ledYellow:A", "r2:1", "yellow", [ "v0" ] ],
+    [ "r2:2", "esp:D13", "yellow", [ "v40", "h-290", "v-80" ] ],
+    [ "ledYellow:C", "esp:GND.1", "black", [ "v10", "h-230" ] ],
+    [ "ledRed:A", "r3:1", "red", [ "v0" ] ],
+    [ "r3:2", "esp:D14", "red", [ "v50", "h-340", "v-100" ] ],
+    [ "ledRed:C", "esp:GND.1", "black", [ "v10", "h-280" ] ],
+    [ "buzzer1:1", "esp:GND.2", "black", [ "v0" ] ],
+    [ "buzzer1:2", "esp:D27", "purple", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
